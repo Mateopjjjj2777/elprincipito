@@ -1,0 +1,16 @@
+{
+  "name": "el-principito-un-viaje-entre-estrellas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Un videojuego de plataformas 2D de 8 bits inspirado en El Principito",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node tests/game.test.js"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

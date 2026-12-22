@@ -740,85 +740,93 @@ class Game {
     }
     ctx.globalAlpha = 1;
 
-    // Asteroide B-612 con forma curva de planeta
+    // Asteroide B-612 con forma circular y volumen planetario
     const topY = cy - 12;
-    const planetCy = topY + 34;
-    const rx = 136;
-    const ry = 52;
+    const rx = 132;
+    const ry = 114;
+    const planetCy = topY - 4 + ry;
 
-    // Cuerpo esférico pixelado con sombreado por capas
+    // Cuerpo casi esférico pixelado con sombreado volumétrico
     for (let dy = -ry; dy <= ry; dy += 2) {
       const normY = dy / ry;
       const halfW = Math.floor(rx * Math.sqrt(Math.max(0, 1 - normY * normY)));
       if (halfW <= 0) continue;
       const py = planetCy + dy;
 
-      // Color base según profundidad (sombra inferior)
-      ctx.fillStyle = normY > 0.55 ? '#5e4535' : normY > 0.2 ? '#7a5b45' : '#8a6b52';
+      // Sombra base y terminador inferior-derecho
+      ctx.fillStyle = normY > 0.62 ? '#4d372a' : normY > 0.3 ? '#624837' : normY > -0.1 ? '#7a5b45' : '#8a6b52';
       ctx.fillRect(cx - halfW, py, halfW * 2, 2);
 
-      // Zona iluminada superior-izquierda
-      if (normY < 0.35) {
-        const lightW = Math.max(0, Math.floor(halfW * (0.86 - normY * 0.45)));
-        ctx.fillStyle = normY < -0.45 ? '#bf946f' : '#a57c5a';
-        ctx.fillRect(cx - halfW + 4, py, lightW, 2);
+      // Iluminación lateral izquierda-superior para dar volumen 3D
+      if (normY < 0.55) {
+        const lightRatio = Math.max(0, 0.88 - (normY + 1) * 0.32);
+        const lightW = Math.floor(halfW * lightRatio);
+        if (lightW > 4) {
+          ctx.fillStyle = normY < -0.55 ? '#c49872' : normY < -0.15 ? '#ad8360' : '#946f52';
+          ctx.fillRect(cx - halfW + 4, py, lightW, 2);
+        }
       }
 
-      // Franja de hierba siguiendo la curvatura superior
-      if (dy <= -ry + 12) {
-        const grassW = Math.max(0, halfW - 4);
-        ctx.fillStyle = dy <= -ry + 4 ? '#8fd07f' : dy <= -ry + 8 ? '#76ba70' : '#5a9b5c';
+      // Franja de hierba curva siguiendo el casquete superior
+      if (dy <= -ry + 14) {
+        const grassW = Math.max(0, halfW - 3);
+        ctx.fillStyle = dy <= -ry + 4 ? '#8fd07f' : dy <= -ry + 9 ? '#76ba70' : '#5a9b5c';
         ctx.fillRect(cx - grassW, py, grassW * 2, 2);
       }
     }
 
-    // Desniveles y montículos suaves en la superficie curva
+    // Pequeñas elevaciones y montículos en la superficie curva
     ctx.fillStyle = '#76ba70';
-    ctx.fillRect(cx - 88, topY - 8, 22, 3);
-    ctx.fillRect(cx + 56, topY - 7, 24, 3);
+    ctx.fillRect(cx - 86, topY - 4, 24, 3);
+    ctx.fillRect(cx + 54, topY - 3, 26, 3);
     ctx.fillStyle = '#8fd07f';
-    ctx.fillRect(cx - 84, topY - 9, 12, 2);
-    ctx.fillRect(cx + 60, topY - 8, 12, 2);
+    ctx.fillRect(cx - 82, topY - 5, 14, 2);
+    ctx.fillRect(cx + 58, topY - 4, 14, 2);
 
-    // Cráteres con borde iluminado y fondo sombreado
+    // Cráteres distribuidos en la esfera con borde iluminado
     const craters = [
-      { x: cx - 78, y: topY + 18, w: 20, h: 6 },
-      { x: cx + 44, y: topY + 26, w: 22, h: 6 },
-      { x: cx - 22, y: topY + 42, w: 18, h: 5 },
-      { x: cx + 10, y: topY + 14, w: 12, h: 4 },
+      { x: cx - 76, y: topY + 22, w: 22, h: 7 },
+      { x: cx + 42, y: topY + 30, w: 24, h: 8 },
+      { x: cx - 20, y: topY + 46, w: 20, h: 6 },
+      { x: cx + 12, y: topY + 16, w: 14, h: 5 },
+      { x: cx - 54, y: topY + 68, w: 26, h: 8 },
+      { x: cx + 26, y: topY + 76, w: 20, h: 7 },
+      { x: cx - 10, y: topY + 96, w: 18, h: 6 },
     ];
     for (const c of craters) {
       ctx.fillStyle = '#5a4233';
       ctx.fillRect(c.x, c.y, c.w, c.h);
-      ctx.fillStyle = '#473327';
+      ctx.fillStyle = '#422f24';
       ctx.fillRect(c.x + 2, c.y + 1, c.w - 4, c.h - 2);
       ctx.fillStyle = '#b8926b';
       ctx.fillRect(c.x + 2, c.y + c.h, c.w - 4, 1);
     }
 
-    // Pequeños volcanes (detalle B-612) y montículos rocosos
+    // Pequeños volcanes (detalle B-612)
     ctx.fillStyle = '#8a6b52';
-    ctx.fillRect(cx - 98, topY - 12, 12, 8);
-    ctx.fillRect(cx - 95, topY - 16, 6, 4);
+    ctx.fillRect(cx - 94, topY - 8, 12, 8);
+    ctx.fillRect(cx - 91, topY - 12, 6, 4);
     ctx.fillStyle = '#ff8a5b';
-    ctx.fillRect(cx - 93, topY - 18, 2, 2);
+    ctx.fillRect(cx - 89, topY - 14, 2, 2);
 
     ctx.fillStyle = '#8a6b52';
-    ctx.fillRect(cx + 82, topY - 10, 12, 7);
-    ctx.fillRect(cx + 85, topY - 14, 6, 4);
+    ctx.fillRect(cx + 80, topY - 6, 12, 7);
+    ctx.fillRect(cx + 83, topY - 10, 6, 4);
     ctx.fillStyle = '#b8926b';
-    ctx.fillRect(cx + 86, topY - 14, 3, 1);
+    ctx.fillRect(cx + 84, topY - 10, 3, 1);
 
-    // Rocas distribuidas naturalmente
+    // Rocas y detalles de relieve
     ctx.fillStyle = '#6e5644';
-    ctx.fillRect(cx - 42, topY + 10, 7, 4);
-    ctx.fillRect(cx + 24, topY + 12, 6, 4);
-    ctx.fillRect(cx - 6, topY + 26, 5, 3);
-    ctx.fillRect(cx - 104, topY + 30, 8, 4);
-    ctx.fillRect(cx + 90, topY + 28, 7, 4);
-    ctx.fillStyle = '#9c7858';
-    ctx.fillRect(cx - 41, topY + 10, 4, 1);
-    ctx.fillRect(cx + 25, topY + 12, 3, 1);
+    ctx.fillRect(cx - 44, topY + 12, 8, 4);
+    ctx.fillRect(cx + 26, topY + 14, 7, 4);
+    ctx.fillRect(cx - 8, topY + 28, 6, 4);
+    ctx.fillRect(cx - 96, topY + 46, 9, 5);
+    ctx.fillRect(cx + 82, topY + 48, 8, 5);
+    ctx.fillRect(cx - 32, topY + 84, 7, 4);
+    ctx.fillStyle = '#a57c5a';
+    ctx.fillRect(cx - 43, topY + 12, 4, 1);
+    ctx.fillRect(cx + 27, topY + 14, 4, 1);
+    ctx.fillRect(cx - 95, topY + 46, 5, 1);
   }
 
   drawRoseDome(ctx, domeX, domeY, t) {
@@ -842,65 +850,71 @@ class Game {
     ctx.fillStyle = 'rgba(184,236,255,0.55)';
     ctx.fillRect(domeX - 11, domeY, 22, 1);
 
-    // Rosa roja más detallada (8-bit)
+    // Rosa roja de alta definición en 8-bit
     const pulse = Math.sin(t * 2.2) * 0.5 + 0.5;
-    // Tallo con ligera curvatura orgánica
-    ctx.fillStyle = '#256335';
+    // Tallo orgánico con sombra y luz
+    ctx.fillStyle = '#1f542d';
     ctx.fillRect(domeX, domeY - 21, 2, 7);
     ctx.fillRect(domeX - 1, domeY - 14, 2, 8);
     ctx.fillRect(domeX, domeY - 6, 2, 6);
-    ctx.fillStyle = '#4ea85e';
+    ctx.fillStyle = '#3d9150';
     ctx.fillRect(domeX + 1, domeY - 20, 1, 6);
     ctx.fillRect(domeX, domeY - 13, 1, 6);
     ctx.fillRect(domeX + 1, domeY - 6, 1, 5);
 
-    // Sépalos verdes en la base de la flor
-    ctx.fillStyle = '#2f7a42';
-    ctx.fillRect(domeX - 3, domeY - 22, 7, 2);
+    // Sépalos verdes envolviendo la base
+    ctx.fillStyle = '#256335';
+    ctx.fillRect(domeX - 4, domeY - 22, 9, 2);
     ctx.fillStyle = '#5ac46d';
-    ctx.fillRect(domeX - 4, domeY - 23, 2, 1);
-    ctx.fillRect(domeX + 3, domeY - 23, 2, 1);
+    ctx.fillRect(domeX - 5, domeY - 23, 2, 1);
+    ctx.fillRect(domeX + 4, domeY - 23, 2, 1);
+    ctx.fillRect(domeX, domeY - 22, 1, 2);
 
-    // Hojas detalladas con nervadura
-    ctx.fillStyle = '#2f7a42';
-    ctx.fillRect(domeX - 7, domeY - 12, 6, 3);
-    ctx.fillRect(domeX - 8, domeY - 11, 2, 2);
-    ctx.fillRect(domeX + 2, domeY - 16, 6, 3);
-    ctx.fillRect(domeX + 7, domeY - 15, 2, 2);
-    ctx.fillStyle = '#5ac46d';
-    ctx.fillRect(domeX - 6, domeY - 11, 4, 1);
-    ctx.fillRect(domeX + 3, domeY - 15, 4, 1);
+    // Hojas detalladas con sombra, cuerpo y nervadura
+    ctx.fillStyle = '#1f542d';
+    ctx.fillRect(domeX - 7, domeY - 11, 6, 2);
+    ctx.fillRect(domeX + 2, domeY - 15, 6, 2);
+    ctx.fillStyle = '#348246';
+    ctx.fillRect(domeX - 7, domeY - 12, 6, 2);
+    ctx.fillRect(domeX - 8, domeY - 11, 2, 1);
+    ctx.fillRect(domeX + 2, domeY - 16, 6, 2);
+    ctx.fillRect(domeX + 7, domeY - 15, 2, 1);
+    ctx.fillStyle = '#6ad47b';
+    ctx.fillRect(domeX - 6, domeY - 12, 4, 1);
+    ctx.fillRect(domeX + 3, domeY - 16, 4, 1);
 
     // Espinas
     ctx.fillStyle = '#7ad07a';
     ctx.fillRect(domeX - 2, domeY - 8, 1, 1);
     ctx.fillRect(domeX + 2, domeY - 13, 1, 1);
 
-    // Capa 1: Pétalos exteriores (silueta de copa)
+    // Base sombreada de la flor
+    ctx.fillStyle = '#6e0b20';
+    ctx.fillRect(domeX - 5, domeY - 24, 11, 2);
+    // Pétalos exteriores superpuestos
     ctx.fillStyle = '#8f112c';
-    ctx.fillRect(domeX - 6, domeY - 33, 13, 10);
-    ctx.fillRect(domeX - 7, domeY - 31, 15, 6);
-    ctx.fillStyle = '#a81836';
-    ctx.fillRect(domeX - 5, domeY - 34, 11, 10);
-
-    // Capa 2: Pétalos medios definidos
-    ctx.fillStyle = '#d22a4d';
-    ctx.fillRect(domeX - 5, domeY - 33, 11, 8);
-    ctx.fillRect(domeX - 6, domeY - 32, 3, 5);
-    ctx.fillRect(domeX + 4, domeY - 32, 3, 5);
-
-    // Capa 3: Pétalos internos en espiral
-    ctx.fillStyle = '#ee4f72';
-    ctx.fillRect(domeX - 3, domeY - 35, 7, 7);
-    ctx.fillRect(domeX - 4, domeY - 33, 9, 4);
-    ctx.fillStyle = '#ff7090';
+    ctx.fillRect(domeX - 7, domeY - 32, 15, 8);
+    ctx.fillRect(domeX - 6, domeY - 34, 13, 9);
+    // Pétalos laterales definidos
+    ctx.fillStyle = '#b81d3d';
+    ctx.fillRect(domeX - 7, domeY - 31, 4, 6);
+    ctx.fillRect(domeX + 4, domeY - 31, 4, 6);
+    ctx.fillRect(domeX - 5, domeY - 35, 11, 9);
+    // Pétalos medios
+    ctx.fillStyle = '#dc3256';
+    ctx.fillRect(domeX - 5, domeY - 33, 11, 7);
+    ctx.fillRect(domeX - 4, domeY - 36, 9, 4);
+    // Pétalos internos en espiral
+    ctx.fillStyle = '#f25578';
+    ctx.fillRect(domeX - 3, domeY - 35, 7, 6);
+    ctx.fillRect(domeX - 4, domeY - 33, 3, 4);
+    ctx.fillRect(domeX + 2, domeY - 33, 3, 4);
+    // Pliegues iluminados y centro definido
+    ctx.fillStyle = '#ff829e';
     ctx.fillRect(domeX - 2, domeY - 34, 5, 4);
-
-    // Centro visible y pliegue luminoso
-    ctx.fillStyle = '#ff9eb6';
-    ctx.fillRect(domeX - 1, domeY - 33, 3, 3);
-    ctx.fillStyle = '#ffd0da';
-    ctx.fillRect(domeX, domeY - 32, 2, 2);
+    ctx.fillRect(domeX - 1, domeY - 35, 3, 2);
+    ctx.fillStyle = '#ffc2d0';
+    ctx.fillRect(domeX - 1, domeY - 33, 2, 2);
     // Brillo suave
     ctx.globalAlpha = 0.25 + pulse * 0.35;
     ctx.fillStyle = '#fff6c8';

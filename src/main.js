@@ -888,33 +888,34 @@ class Game {
     ctx.fillRect(domeX - 2, domeY - 8, 1, 1);
     ctx.fillRect(domeX + 2, domeY - 13, 1, 1);
 
-    // Flor de rosa pixel por pixel (pétalos separados, capas y centro)
+    // Flor de rosa florecida en perspectiva (pétalos abiertos, capas y centro)
     const rosePalette = {
-      k: '#5c0618',
-      d: '#8c0f2a',
-      m: '#c41e42',
-      r: '#e6395c',
-      l: '#ff6b8b',
-      c: '#ffb3c4',
-      w: '#ffe0e8',
+      k: '#4a0412',
+      d: '#820c26',
+      m: '#be1b3e',
+      r: '#e6375b',
+      l: '#ff6e8e',
+      p: '#ffa6ba',
+      w: '#ffe3ea',
     };
     const roseRows = [
-      '....ll.....ll....',
-      '..llrrk...krrll..',
-      '.lrmmrkdkdkrmmrl.',
-      '.lrmkkrlclrkkmrl.',
-      'kdmrkrlcwcrlkrmdk',
-      'kdmrklrrmrrlkrmdk',
-      '.kdmrkkrrrkkrmdk.',
-      '.kdmrrkkkkkrrkdk.',
-      '..kddmrrrrrmddk..',
-      '...kddmmrmmddk...',
-      '...kkddmmmddkk...',
-      '....kkdddddkk....',
-      '.....kkkkkkk.....',
+      '...lll....ll....lll..',
+      '..lrrrk..lrrl..krrrl.',
+      '.lrmmmrk.rmmr.krmmmrl',
+      '.kmrrdkrlrmmrlrkdrrmk',
+      'llmrdkrlrpwprlrlkdrml',
+      'lrmdkrmrkpwpkrmrkdmrl',
+      'kdmrkrmrkrrrkrmrkrmdk',
+      '.kdmkdmrkkkkkrmdkmdk.',
+      '..kkddmrrmmmrrmddkk..',
+      '..lrmddmmrrrmmddmrl..',
+      '.kdmrrmddmmmddmrrmdk.',
+      '..kddmmrddddrmmmddk..',
+      '...kkdddddddddddkk...',
+      '.....kkkkdkdkkkkk....',
     ];
-    const startX = domeX - 8;
-    const startY = domeY - 36;
+    const startX = domeX - 10;
+    const startY = domeY - 37;
     for (let ry = 0; ry < roseRows.length; ry++) {
       const row = roseRows[ry];
       for (let rx = 0; rx < row.length; rx++) {

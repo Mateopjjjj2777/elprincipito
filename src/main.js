@@ -605,22 +605,25 @@ class Game {
     ctx.textBaseline = 'middle';
 
     // Título sutil
+    const titleSize = Math.max(7, Math.min(12, Math.floor(w * 0.02)));
     ctx.globalAlpha = clamp(t / 1.2, 0, 1) * 0.9;
     ctx.fillStyle = '#ffe9a8';
-    ctx.font = `${Math.max(8, Math.floor(w * 0.022))}px "PressStart2P", monospace`;
+    ctx.font = `${titleSize}px "PressStart2P", monospace`;
     ctx.fillText('UN VIAJE ENTRE ESTRELLAS', Math.round(w / 2), Math.round(h * 0.18));
 
     // Líneas narrativas con aparición progresiva
     const baseY = h * 0.36;
-    const lineH = Math.max(18, Math.floor(h * 0.11));
-    ctx.font = `${Math.max(7, Math.floor(w * 0.018))}px "PressStart2P", monospace`;
+    const lineH = Math.max(20, Math.floor(h * 0.12));
+    const introSize = Math.max(6, Math.min(10, Math.floor(w * 0.015)));
+    const introLineH = Math.max(11, Math.round(introSize * 1.7));
+    ctx.font = `${introSize}px "PressStart2P", monospace`;
     for (let i = 0; i < lines.length; i++) {
       const local = (t - 1.0 - i * lineDur);
       const alpha = clamp(local / 1.1, 0, 1) * clamp((this.intro.duration - 0.8 - t + i * 0.2) / 1.2, 0, 1);
       if (alpha <= 0) continue;
       ctx.globalAlpha = alpha;
       ctx.fillStyle = '#f6f1df';
-      this.drawWrappedText(ctx, lines[i], Math.round(w / 2), Math.round(baseY + i * lineH), maxW, Math.max(12, Math.floor(w * 0.028)));
+      this.drawWrappedText(ctx, lines[i], Math.round(w / 2), Math.round(baseY + i * lineH), maxW, introLineH);
     }
 
     // Indicación discreta
@@ -858,8 +861,21 @@ class Game {
   drawDialogBox(ctx, w, h, e) {
     const line = ENDING_DIALOG[e.dialogIndex];
     if (!line) return;
-    const boxW = Math.min(w - 20, Math.floor(w * 0.86));
-    const boxH = Math.max(48, Math.floor(h * 0.24));
+    const boxW = Math.min(w - 16, Math.floor(w * 0.88));
+    const padX = Math.max(10, Math.min(16, Math.floor(w * 0.03)));
+    const padTop = Math.max(8, Math.min(12, Math.floor(h * 0.035)));
+    const padBottom = Math.max(12, Math.min(16, Math.floor(h * 0.045)));
+
+    const speakerSize = Math.max(6, Math.min(10, Math.floor(w * 0.015)));
+    const bodySize = Math.max(6, Math.min(9, Math.floor(w * 0.0135)));
+    const speakerGap = Math.max(5, Math.round(speakerSize * 0.65));
+    const lineHeight = Math.max(11, Math.round(bodySize * 1.65));
+    const textMaxW = boxW - padX * 2;
+
+    ctx.font = `${bodySize}px "PressStart2P", monospace`;
+    const wrappedLines = this.wrapTextLines(ctx, line.text, textMaxW);
+    const neededH = padTop + speakerSize + speakerGap + wrappedLines.length * lineHeight + padBottom;
+    const boxH = Math.max(Math.floor(h * 0.22), Math.min(Math.floor(h * 0.48), neededH));
     const x = Math.round((w - boxW) / 2);
     const y = Math.round(h - boxH - 10);
     const speaker = line.who === 'rosa' ? 'LA ROSA' : 'EL PRINCIPITO';
@@ -880,15 +896,22 @@ class Game {
     // Nombre
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.font = `${Math.max(6, Math.floor(w * 0.016))}px "PressStart2P", monospace`;
+    ctx.font = `${speakerSize}px "PressStart2P", monospace`;
     ctx.fillStyle = accent;
-    ctx.fillText(speaker, x + 14, y + 10);
+    ctx.fillText(speaker, x + padX, y + padTop);
 
-    // Texto con aparición progresiva
-    const shown = line.text.slice(0, Math.floor(e.charShown));
+    // Texto con aparición progresiva (sin saltos de línea al escribir)
     ctx.fillStyle = '#f6f1df';
-    ctx.font = `${Math.max(6, Math.floor(w * 0.015))}px "PressStart2P", monospace`;
-    this.drawWrappedTextLeft(ctx, shown, x + 14, y + 28, boxW - 28, Math.max(11, Math.floor(w * 0.026)));
+    ctx.font = `${bodySize}px "PressStart2P", monospace`;
+    let remaining = Math.floor(e.charShown);
+    let yy = y + padTop + speakerSize + speakerGap;
+    for (const wLine of wrappedLines) {
+      if (remaining <= 0) break;
+      const slice = wLine.slice(0, remaining);
+      ctx.fillText(slice, x + padX, yy);
+      remaining -= wLine.length + 1;
+      yy += lineHeight;
+    }
 
     // Indicador de continuación
     if (e.charShown >= line.text.length) {
@@ -900,19 +923,28 @@ class Game {
     }
   }
 
-  drawWrappedTextLeft(ctx, text, x, y, maxWidth, lineHeight) {
+  wrapTextLines(ctx, text, maxWidth) {
     const words = text.split(' ');
+    const lines = [];
     let line = '';
-    let yy = y;
     for (const word of words) {
       const test = line ? `${line} ${word}` : word;
       if (ctx.measureText(test).width > maxWidth && line) {
-        ctx.fillText(line, x, yy);
+        lines.push(line);
         line = word;
-        yy += lineHeight;
       } else line = test;
     }
-    if (line) ctx.fillText(line, x, yy);
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  drawWrappedTextLeft(ctx, text, x, y, maxWidth, lineHeight) {
+    const lines = this.wrapTextLines(ctx, text, maxWidth);
+    let yy = y;
+    for (const line of lines) {
+      ctx.fillText(line, x, yy);
+      yy += lineHeight;
+    }
   }
 }
 

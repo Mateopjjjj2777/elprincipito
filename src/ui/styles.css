@@ -118,7 +118,15 @@ html, body {
   letter-spacing: 0.1em;
 }
 .panel p { font-size: clamp(11px, 2.8vw, 14px); line-height: 1.6; margin: 8px 0; color: #dcd8f0; }
-.panel .quote { color: #ffe8ae; font-style: italic; margin: 14px 0; }
+.panel .quote {
+  color: #ffe8ae;
+  font-style: italic;
+  font-size: clamp(9px, 2.4vw, 11px);
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  overflow-wrap: break-word;
+  margin: 14px 0;
+}
 .btn-col { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
 .btn-col .pix-btn { font-size: clamp(12px, 3vw, 15px); padding: 11px 14px; }
 .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
@@ -198,9 +206,12 @@ html, body {
   background: rgba(12, 13, 40, 0.9);
   border: 2px solid var(--gold-dark);
   color: #fff1c8;
-  font-size: clamp(11px, 2.9vw, 13px);
+  font-size: clamp(9px, 2.3vw, 11px);
+  letter-spacing: 0.04em;
   text-align: center;
-  line-height: 1.5;
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: break-word;
   opacity: 0;
   transition: opacity 0.35s;
   pointer-events: none;
@@ -269,6 +280,14 @@ html, body {
 
 .hint { font-size: 10px !important; color: #a9a6d4 !important; }
 .stats-box { display: flex; justify-content: center; gap: 18px; margin: 14px 0; font-size: 13px; color: var(--gold); }
+@media (max-width: 600px), (max-height: 500px) {
+  .toast {
+    bottom: calc(108px + var(--safe-b));
+    width: min(380px, 92vw);
+    padding: 8px 12px;
+  }
+}
+
 @media (max-height: 480px) {
   .title-block { margin-top: 2px; }
   .menu-buttons { gap: 5px; margin-bottom: 8px; }

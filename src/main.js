@@ -850,37 +850,37 @@ class Game {
     ctx.fillStyle = 'rgba(184,236,255,0.55)';
     ctx.fillRect(domeX - 11, domeY, 22, 1);
 
-    // Rosa roja de alta definición en 8-bit
+    // Rosa roja de jardín en pixel art 8-bit detallado
     const pulse = Math.sin(t * 2.2) * 0.5 + 0.5;
     // Tallo orgánico con sombra y luz
     ctx.fillStyle = '#1f542d';
-    ctx.fillRect(domeX, domeY - 21, 2, 7);
+    ctx.fillRect(domeX, domeY - 22, 2, 8);
     ctx.fillRect(domeX - 1, domeY - 14, 2, 8);
     ctx.fillRect(domeX, domeY - 6, 2, 6);
     ctx.fillStyle = '#3d9150';
-    ctx.fillRect(domeX + 1, domeY - 20, 1, 6);
+    ctx.fillRect(domeX + 1, domeY - 21, 1, 7);
     ctx.fillRect(domeX, domeY - 13, 1, 6);
     ctx.fillRect(domeX + 1, domeY - 6, 1, 5);
 
-    // Sépalos verdes envolviendo la base
-    ctx.fillStyle = '#256335';
-    ctx.fillRect(domeX - 4, domeY - 22, 9, 2);
-    ctx.fillStyle = '#5ac46d';
-    ctx.fillRect(domeX - 5, domeY - 23, 2, 1);
-    ctx.fillRect(domeX + 4, domeY - 23, 2, 1);
-    ctx.fillRect(domeX, domeY - 22, 1, 2);
-
-    // Hojas detalladas con sombra, cuerpo y nervadura
+    // Sépalos verdes abiertos bajo la flor
     ctx.fillStyle = '#1f542d';
-    ctx.fillRect(domeX - 7, domeY - 11, 6, 2);
-    ctx.fillRect(domeX + 2, domeY - 15, 6, 2);
+    ctx.fillRect(domeX - 4, domeY - 23, 9, 2);
+    ctx.fillStyle = '#4ea85e';
+    ctx.fillRect(domeX - 5, domeY - 24, 2, 1);
+    ctx.fillRect(domeX + 4, domeY - 24, 2, 1);
+    ctx.fillRect(domeX, domeY - 23, 1, 2);
+
+    // Hojas detalladas con nervaduras visibles
+    ctx.fillStyle = '#1f542d';
+    ctx.fillRect(domeX - 8, domeY - 11, 7, 2);
+    ctx.fillRect(domeX + 2, domeY - 15, 7, 2);
     ctx.fillStyle = '#348246';
-    ctx.fillRect(domeX - 7, domeY - 12, 6, 2);
-    ctx.fillRect(domeX - 8, domeY - 11, 2, 1);
+    ctx.fillRect(domeX - 8, domeY - 12, 6, 2);
+    ctx.fillRect(domeX - 9, domeY - 11, 2, 1);
     ctx.fillRect(domeX + 2, domeY - 16, 6, 2);
     ctx.fillRect(domeX + 7, domeY - 15, 2, 1);
-    ctx.fillStyle = '#6ad47b';
-    ctx.fillRect(domeX - 6, domeY - 12, 4, 1);
+    ctx.fillStyle = '#74d684';
+    ctx.fillRect(domeX - 7, domeY - 12, 4, 1);
     ctx.fillRect(domeX + 3, domeY - 16, 4, 1);
 
     // Espinas
@@ -888,33 +888,43 @@ class Game {
     ctx.fillRect(domeX - 2, domeY - 8, 1, 1);
     ctx.fillRect(domeX + 2, domeY - 13, 1, 1);
 
-    // Base sombreada de la flor
-    ctx.fillStyle = '#6e0b20';
-    ctx.fillRect(domeX - 5, domeY - 24, 11, 2);
-    // Pétalos exteriores superpuestos
-    ctx.fillStyle = '#8f112c';
-    ctx.fillRect(domeX - 7, domeY - 32, 15, 8);
-    ctx.fillRect(domeX - 6, domeY - 34, 13, 9);
-    // Pétalos laterales definidos
-    ctx.fillStyle = '#b81d3d';
-    ctx.fillRect(domeX - 7, domeY - 31, 4, 6);
-    ctx.fillRect(domeX + 4, domeY - 31, 4, 6);
-    ctx.fillRect(domeX - 5, domeY - 35, 11, 9);
-    // Pétalos medios
-    ctx.fillStyle = '#dc3256';
-    ctx.fillRect(domeX - 5, domeY - 33, 11, 7);
-    ctx.fillRect(domeX - 4, domeY - 36, 9, 4);
-    // Pétalos internos en espiral
-    ctx.fillStyle = '#f25578';
-    ctx.fillRect(domeX - 3, domeY - 35, 7, 6);
-    ctx.fillRect(domeX - 4, domeY - 33, 3, 4);
-    ctx.fillRect(domeX + 2, domeY - 33, 3, 4);
-    // Pliegues iluminados y centro definido
-    ctx.fillStyle = '#ff829e';
-    ctx.fillRect(domeX - 2, domeY - 34, 5, 4);
-    ctx.fillRect(domeX - 1, domeY - 35, 3, 2);
-    ctx.fillStyle = '#ffc2d0';
-    ctx.fillRect(domeX - 1, domeY - 33, 2, 2);
+    // Flor de rosa pixel por pixel (pétalos separados, capas y centro)
+    const rosePalette = {
+      k: '#5c0618',
+      d: '#8c0f2a',
+      m: '#c41e42',
+      r: '#e6395c',
+      l: '#ff6b8b',
+      c: '#ffb3c4',
+      w: '#ffe0e8',
+    };
+    const roseRows = [
+      '....ll.....ll....',
+      '..llrrk...krrll..',
+      '.lrmmrkdkdkrmmrl.',
+      '.lrmkkrlclrkkmrl.',
+      'kdmrkrlcwcrlkrmdk',
+      'kdmrklrrmrrlkrmdk',
+      '.kdmrkkrrrkkrmdk.',
+      '.kdmrrkkkkkrrkdk.',
+      '..kddmrrrrrmddk..',
+      '...kddmmrmmddk...',
+      '...kkddmmmddkk...',
+      '....kkdddddkk....',
+      '.....kkkkkkk.....',
+    ];
+    const startX = domeX - 8;
+    const startY = domeY - 36;
+    for (let ry = 0; ry < roseRows.length; ry++) {
+      const row = roseRows[ry];
+      for (let rx = 0; rx < row.length; rx++) {
+        const ch = row[rx];
+        if (ch === '.') continue;
+        ctx.fillStyle = rosePalette[ch];
+        ctx.fillRect(startX + rx, startY + ry, 1, 1);
+      }
+    }
+
     // Brillo suave
     ctx.globalAlpha = 0.25 + pulse * 0.35;
     ctx.fillStyle = '#fff6c8';

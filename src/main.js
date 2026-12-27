@@ -7,6 +7,7 @@ import { SaveData } from './core/save.js';
 import { SpaceBackground } from './art/background.js';
 import { getPalette } from './art/palette.js';
 import { getHeroFrame } from './art/heroSprites.js';
+import { getFoxFrame, FoxCompanion } from './game/fox.js';
 import { ChiptuneEngine } from './audio/chiptune.js';
 import { MUSIC } from './audio/music.js';
 import { play } from './audio/sfx.js';
@@ -712,6 +713,14 @@ class Game {
     }
     const hero = getHeroFrame(pose, frame, facing, false);
     ctx.drawImage(hero, px, py);
+
+    // Zorro compañero (presente también en la escena final)
+    const foxPose = (e && e.phase === 'walk') ? 'walk' : (e && e.phase === 'together' ? 'rest' : 'idle');
+    const foxFrame = Math.floor(t * (foxPose === 'walk' ? 8 : 2.2)) % (foxPose === 'walk' ? 4 : 2);
+    const foxX = px - 22;
+    const foxY = Math.round(cy - 10);
+    const foxImg = getFoxFrame(foxPose, foxFrame, 1);
+    ctx.drawImage(foxImg, foxX, foxY);
 
     // Caja de diálogo
     if (e && e.phase === 'dialog') this.drawDialogBox(ctx, w, h, e);

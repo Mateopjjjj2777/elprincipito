@@ -1,4 +1,4 @@
-﻿import { mulberry32 } from '../art/pixel.js';
+import { mulberry32 } from '../art/pixel.js';
 
 // Configuración declarativa de los DIEZ niveles. Un único generador construye
 // todos los escenarios a partir de estos perfiles, sin duplicar lógica.
@@ -8,19 +8,19 @@ export const LEVELS = [
     quote: '«Si me miras el cielo, como yo amo una flor en una de esas estrellas, será como si todas las estrellas florecieran.»',
     intro: 'En su diminuto planeta, el Principito descubre que algo amenaza su rosa.',
     boss: 1, bossName: 'El Coloso de los Baobabs', bossQuote: '«Las raíces crecen antes de que nadie las oiga.»',
-    length: 2200, gap: [26, 36], step: 10, decor: 'baobab', extraDecor: 'volcano',
+    length: 2400, gap: [26, 34], step: 10, decor: 'baobab', extraDecor: 'volcano',
     enemyTypes: ['baobabSpore', 'thornSlug'], hazards: ['spikes', 'geyserFire'],
-    platformKind: 'solid', floatKind: 'solid', floating: 9, stars: 22, checkpoints: 2,
-    profile: 'planet',
+    platformKind: 'solid', floatKind: 'solid', floating: 12, stars: 26, checkpoints: 2,
+    profile: 'planet', cave: 'crystal',
   },
   {
     id: 2, name: 'El cinturón de asteroides', short: 'Asteroides',
     quote: '«El espacio es tan inmenso que uno se pierde en él sin darse cuenta.»',
     intro: 'Saltando de roca en roca, el viaje comienza de verdad.',
     boss: 2, bossName: 'La Mantarraya Meteórica', bossQuote: '«Hasta las piedras vuelan cuando el cielo se mueve.»',
-    length: 2500, gap: [28, 40], step: 10, decor: 'baobab', extraDecor: null,
+    length: 2700, gap: [28, 38], step: 10, decor: 'baobab', extraDecor: null,
     enemyTypes: ['meteorCrab', 'prismWisp'], hazards: ['spikes', 'meteorRain'],
-    platformKind: 'solid', floatKind: 'disappear', floating: 12, stars: 26, checkpoints: 2,
+    platformKind: 'solid', floatKind: 'disappear', floating: 14, stars: 30, checkpoints: 2,
     profile: 'asteroids', cave: 'crystal',
   },
   {
@@ -28,19 +28,19 @@ export const LEVELS = [
     quote: '«Cuando enciende su farol, es como si hiciera nacer una estrella más.»',
     intro: 'Cada luz encendida es una promesa en la noche.',
     boss: 3, bossName: 'La Polilla del Eclipse', bossQuote: '«La oscuridad no existe: solo espera a que apagues la luz.»',
-    length: 2600, gap: [28, 40], step: 10, decor: 'lamp', extraDecor: null,
+    length: 2850, gap: [28, 38], step: 10, decor: 'lamp', extraDecor: null,
     enemyTypes: ['shadowMoth', 'baobabSpore'], hazards: ['spikes', 'darkZone'],
-    platformKind: 'solid', floatKind: 'moving', floating: 10, stars: 26, checkpoints: 2,
-    profile: 'lamps',
+    platformKind: 'solid', floatKind: 'moving', floating: 13, stars: 30, checkpoints: 3,
+    profile: 'lamps', cave: 'crystal',
   },
   {
     id: 4, name: 'El desierto de los ecos', short: 'Desierto',
     quote: '«Lo que hace bello el desierto es que esconde un pozo en alguna parte.»',
     intro: 'El viento guarda secretos bajo la arena dorada.',
     boss: 4, bossName: 'La Serpiente de Arena', bossQuote: '«Todo lo que toca se convierte en polvo y silencio.»',
-    length: 2800, gap: [28, 40], step: 10, decor: 'ruin', extraDecor: null,
+    length: 3050, gap: [28, 38], step: 10, decor: 'ruin', extraDecor: null,
     enemyTypes: ['sandScorpion', 'shadowMoth'], hazards: ['quicksand', 'geyserSand', 'wind'],
-    platformKind: 'crumble', floatKind: 'crumble', floating: 10, stars: 28, checkpoints: 2,
+    platformKind: 'crumble', floatKind: 'crumble', floating: 13, stars: 32, checkpoints: 3,
     profile: 'desert', cave: 'river',
   },
   {
@@ -48,9 +48,9 @@ export const LEVELS = [
     quote: '«Fui un tonto en no saber leer lo que me quería decir.»',
     intro: 'Cinco mil rosas. Una sola es la suya.',
     boss: 5, bossName: 'El Guardián de las Espinas', bossQuote: '«Nadie arranca una rosa sin antes hablar con sus espinas.»',
-    length: 2900, gap: [28, 40], step: 10, decor: 'rose', extraDecor: null,
+    length: 3150, gap: [28, 38], step: 10, decor: 'rose', extraDecor: null,
     enemyTypes: ['thornSlug', 'shadowMoth'], hazards: ['thorns', 'closingFlower'],
-    platformKind: 'solid', floatKind: 'flower', floating: 11, stars: 28, checkpoints: 2,
+    platformKind: 'solid', floatKind: 'flower', floating: 14, stars: 32, checkpoints: 3,
     profile: 'garden', cave: 'garden',
   },
   {
@@ -58,19 +58,19 @@ export const LEVELS = [
     quote: '«Los relojes no miden el tiempo: lo gastan.»',
     intro: 'Un mundo que nunca deja de girar.',
     boss: 6, bossName: 'El Gólem de la Corona', bossQuote: '«Cada vuelta aproxima el final.»',
-    length: 3000, gap: [28, 40], step: 10, decor: 'gearDecor', extraDecor: null,
+    length: 3250, gap: [28, 38], step: 10, decor: 'gearDecor', extraDecor: null,
     enemyTypes: ['gearBot', 'meteorCrab'], hazards: ['gear', 'crusher'],
-    platformKind: 'solid', floatKind: 'elevator', floating: 11, stars: 28, checkpoints: 2,
-    profile: 'gears',
+    platformKind: 'solid', floatKind: 'elevator', floating: 14, stars: 32, checkpoints: 3,
+    profile: 'gears', cave: 'crystal',
   },
   {
     id: 7, name: 'El planeta de los espejos', short: 'Espejos',
     quote: '«Lo esencial es invisible a los ojos.»',
     intro: 'Nada es del todo lo que parece… salvo el corazón.',
     boss: 7, bossName: 'El Pavo Real Prismático', bossQuote: '«¿Cuál de mis reflejos es el verdadero?»',
-    length: 3100, gap: [28, 42], step: 10, decor: 'crystal', extraDecor: null,
+    length: 3400, gap: [28, 40], step: 10, decor: 'crystal', extraDecor: null,
     enemyTypes: ['prismWisp', 'gearBot'], hazards: ['crystals', 'laser'],
-    platformKind: 'solid', floatKind: 'reflection', floating: 12, stars: 30, checkpoints: 2,
+    platformKind: 'solid', floatKind: 'reflection', floating: 15, stars: 34, checkpoints: 3,
     profile: 'mirrors', cave: 'crystal',
   },
   {
@@ -78,9 +78,9 @@ export const LEVELS = [
     quote: '«Mis dibujos van más lejos que los mapas de los hombres.»',
     intro: 'Un mar de páginas donde cada camino puede cambiar.',
     boss: 8, bossName: 'El Dragón Cartógrafo', bossQuote: '«Redibujo el mundo a mi manera.»',
-    length: 3200, gap: [28, 42], step: 10, decor: 'book', extraDecor: null,
+    length: 3500, gap: [28, 40], step: 10, decor: 'book', extraDecor: null,
     enemyTypes: ['paperBird', 'sandScorpion'], hazards: ['spikes', 'wind'],
-    platformKind: 'paper', floatKind: 'paper', floating: 12, stars: 30, checkpoints: 3,
+    platformKind: 'paper', floatKind: 'paper', floating: 15, stars: 34, checkpoints: 3,
     profile: 'maps', cave: 'river',
   },
   {
@@ -88,19 +88,19 @@ export const LEVELS = [
     quote: '«Si me domesticas, tendremos necesidad el uno del otro.»',
     intro: 'Una luz suave guía al Principito entre constelaciones.',
     boss: 9, bossName: 'El Devorador de Constelaciones', bossQuote: '«Apago estrellas para que nadie me olvide.»',
-    length: 3400, gap: [30, 42], step: 10, decor: 'foxLight', extraDecor: 'galaxyTree',
+    length: 3700, gap: [30, 40], step: 10, decor: 'foxLight', extraDecor: 'galaxyTree',
     enemyTypes: ['starWisp', 'prismWisp', 'voidShard'], hazards: ['explodingStar', 'crystals'],
-    platformKind: 'solid', floatKind: 'light', floating: 13, stars: 32, checkpoints: 3,
-    profile: 'nebula',
+    platformKind: 'solid', floatKind: 'light', floating: 16, stars: 36, checkpoints: 3,
+    profile: 'nebula', cave: 'river',
   },
   {
     id: 10, name: 'El corazón del universo', short: 'El universo',
     quote: '«Cuando mires al cielo, yo estaré en una de las estrellas, y reiré en una de ellas.»',
     intro: 'Al centro de todo, la sombra quiere apagar la última estrella.',
     boss: 10, bossName: 'La Sombra del Vacío', bossQuote: '«Sin estrellas, nadie recordará haber amado.»',
-    length: 3600, gap: [30, 42], step: 10, decor: 'galaxyTree', extraDecor: 'crystal',
+    length: 3950, gap: [30, 40], step: 10, decor: 'galaxyTree', extraDecor: 'crystal',
     enemyTypes: ['voidShard', 'starWisp', 'gearBot'], hazards: ['spikes', 'crystals', 'meteorRain', 'laser'],
-    platformKind: 'crumble', floatKind: 'disappear', floating: 14, stars: 34, checkpoints: 3,
+    platformKind: 'crumble', floatKind: 'disappear', floating: 17, stars: 38, checkpoints: 4,
     profile: 'heart', cave: 'crystal',
   },
 ];
@@ -366,9 +366,15 @@ function addCave(level, def, rand, groundEnd) {
   // Cueva subterránea como ruta alternativa bajo un tramo seguro.
   // No divide la ruta principal: la entrada baja desde el borde del tramo y
   // la salida regresa al mismo tramo más adelante.
-  const candidates = level.platforms.filter(p => p.kind === 'ground' && p.y <= GROUND_Y + 14 && p.w > 200 && p.x > 320 && p.x < groundEnd * 0.7);
+  const candidates = level.platforms.filter(p => p.kind === 'ground' && p.y <= GROUND_Y + 20 && p.w >= 150 && p.x > 280 && p.x < groundEnd * 0.75);
   if (!candidates.length) return;
   const base = candidates[Math.floor(rand() * candidates.length)];
+  // ampliar visualmente el segmento base para alojar la cueva sin romper ruta
+  const needed = 390;
+  if (base.w < needed) {
+    const extra = needed - base.w;
+    base.w += extra;
+  }
   const cx = Math.floor(base.x + 18);
   const caveW = 320;
   if (cx + caveW + 40 > base.x + base.w) return;
@@ -376,7 +382,7 @@ function addCave(level, def, rand, groundEnd) {
   const caveTop = base.y + 24;
 
   // Suelo/techo/paredes de cueva (debajo del suelo principal)
-  level.platforms.push({ x: cx - 10, y: floorY, w: caveW + 20, h: 70, kind: 'ground', active: true });
+  level.platforms.push({ x: cx - 10, y: floorY, w: caveW + 20, h: 70, kind: 'solid', active: true });
   level.platforms.push({ x: cx - 10, y: caveTop, w: caveW + 20, h: 10, kind: 'solid', active: true });
   level.platforms.push({ x: cx - 18, y: caveTop, w: 10, h: floorY - caveTop + 30, kind: 'solid', active: true });
   level.platforms.push({ x: cx + caveW + 8, y: caveTop, w: 10, h: floorY - caveTop + 30, kind: 'solid', active: true });
@@ -426,6 +432,14 @@ function addCave(level, def, rand, groundEnd) {
     { x: cx + caveW - 30, y: base.y + 12 },
   ];
   for (const star of caveStars) level.stars.push({ x: star.x, y: star.y, phase: rand() * 6.28, taken: false });
+
+  // Bolsillo secreto lateral con recompensa (ruta alternativa pequeña)
+  const pocketY = floorY - 58;
+  level.platforms.push({ x: cx + 18, y: pocketY, w: 34, h: 8, kind: 'solid', active: true, baseX: cx+18, baseY: pocketY, rangeX:0, rangeY:0, speed:1, phase:0, blink:1, shake:0 });
+  level.platforms.push({ x: cx + 62, y: pocketY - 18, w: 30, h: 8, kind: def.floatKind, active: true, baseX: cx+62, baseY: pocketY-18, rangeX:0, rangeY:0, speed:1, phase:0, blink:1, shake:0 });
+  level.stars.push({ x: cx + 30, y: pocketY - 18, phase: rand() * 6.28, taken: false });
+  level.stars.push({ x: cx + 72, y: pocketY - 36, phase: rand() * 6.28, taken: false });
+  level.decor.push({ x: cx + 24, y: pocketY, kind: plant });
 
   // Un enemigo suave en cueva
   const type = def.enemyTypes[Math.floor(rand() * def.enemyTypes.length)];

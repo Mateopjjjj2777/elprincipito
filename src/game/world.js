@@ -1,6 +1,7 @@
 import { PHYSICS } from '../core/config.js';
 import { rectsOverlap, isPlatformOneWay } from '../core/physics.js';
 import { Player } from './player.js';
+import { FoxCompanion } from './fox.js';
 import { Enemy, Projectile } from './entities.js';
 import { Boss } from './bosses.js';
 import { buildLevel } from './levels.js';
@@ -26,6 +27,10 @@ export class World {
     this.player._keptStars = 0;
 
     this.platforms = this.level.platforms;
+
+    this.fox = new FoxCompanion();
+    this.fox.reset(this.level.spawn.x - 18, this.level.spawn.y);
+    this.fox.spawnNear(this.player, this);
     this.basePlatforms = this.platforms.slice();
     this.hazards = this.level.hazards;
     this.stars = this.level.stars;
@@ -73,7 +78,7 @@ export class World {
     this.services.events.onMusic?.(this.def.id);
   }
 
-  // --- Consultas usadas por fÃ­sicas y jefe ---
+  // --- Consultas usadas por f├â┬¡sicas y jefe ---
   getGravityScale() {
     if (this.gravityTimer > 0) return this.gravityOverride;
     for (const z of this.gravityZones) {
@@ -160,7 +165,7 @@ export class World {
     this.services.events.onBossDefeated?.(boss);
   }
 
-  // --- GeneraciÃ³n de proyectiles ---
+  // --- Generaci├â┬│n de proyectiles ---
   spawnPlayerProjectile(p) {
     if (this.projectiles.filter(pr => pr.owner === 'player' && pr.alive).length >= PHYSICS.maxProjectiles) return;
     this.sfx('shoot');
@@ -170,6 +175,8 @@ export class World {
       { life: PHYSICS.projectileLife, w: 6, h: 6 },
     ));
     this.particles.sparkle(p.x + p.w * 0.5 + p.facing * 10, p.y + 7);
+    // El zorro acompaña el ataque del Principito (con enfriamiento propio)
+    this.fox?.commandAttack(this);
   }
 
   spawnEnemyProjectile(e) {
@@ -253,6 +260,7 @@ export class World {
       this.decoys.length = 0;
       this.services.events.onBossEnd?.();
     }
+    this.fox?.spawnNear(player, this);
     this.camera.snapTo(player);
     this.services.events.onRespawn?.();
   }
@@ -277,7 +285,7 @@ export class World {
     this.services.events.onBossIntro?.(this.boss);
   }
 
-  // --- ActualizaciÃ³n principal ---
+  // --- Actualizaci├â┬│n principal ---
   update(dt) {
     this.time += dt;
     this.background.update(dt, this.camera.w, this.camera.h);
@@ -300,6 +308,7 @@ export class World {
     if (this.state === 'bossVictory') {
       this.stateTimer -= dt;
       this.player.update(dt, this.input, this);
+      this.fox?.update(dt, this);
       if (this.stateTimer <= 0 && !this.portalOpened) {
         this.portalOpened = true;
         // Devolver el control al jugador y abrir el portal de salida
@@ -312,9 +321,10 @@ export class World {
       }
     } else if (this.state !== 'levelComplete') {
       this.player.update(dt, this.input, this);
+      this.fox?.update(dt, this);
     }
 
-    // CaÃ­da al vacÃ­o
+    // Ca├â┬¡da al vac├â┬¡o
     if (this.player.y > this.deathY && !this.player.dead) {
       this.player.hearts = 0;
       this.player.dead = true;
@@ -433,10 +443,16 @@ export class World {
           plat.crumbling = true;
         }
       }
-      // Arrastre del jugador sobre plataformas mÃ³viles
+      // Arrastre del jugador sobre plataformas m├â┬│viles
       if (plat.active && this.player.ground === plat) {
         this.player.x += plat.x - plat.prevX;
         this.player.y += plat.y - plat.prevY;
+      }
+
+      // Arrastre del zorro sobre plataformas móviles/elevadores
+      if (plat.active && this.fox && this.fox.ground === plat) {
+        this.fox.x += plat.x - plat.prevX;
+        this.fox.y += plat.y - plat.prevY;
       }
     }
   }
@@ -540,7 +556,7 @@ export class World {
           p.hurt(1, pr.x + pr.w * 0.5, this);
           this.particles.burst(pr.x, pr.y, pr.color, 6, 50, 60);
         } else {
-          // Impacto contra suelo o plataformas sÃ³lidas
+          // Impacto contra suelo o plataformas s├â┬│lidas
           for (const plat of this.platforms) {
             if (plat.active === false || isPlatformOneWay(plat)) continue;
             if (rectsOverlap(pr, plat)) {
@@ -587,7 +603,7 @@ export class World {
       }
     }
 
-    // Agua de cuevas/ríos subterráneos
+    // Agua de cuevas/r├¡os subterr├íneos
     for (const wz of this.waterZones) {
       const wx = Math.round(wz.x - cam.x);
       const wy = Math.round(wz.y - cam.y);
@@ -645,6 +661,7 @@ export class World {
       }
     }
     for (const pr of this.projectiles) pr.draw(ctx, cam, this.time);
+    this.fox?.draw(ctx, cam);
     this.player.draw(ctx, cam, this.time);
     this.particles.draw(ctx, cam);
 
